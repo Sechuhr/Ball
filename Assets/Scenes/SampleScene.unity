@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028356, g: 0.2257137, b: 0.3069222, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028326, g: 0.22571333, b: 0.30692202, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -564,23 +564,20 @@ MonoBehaviour:
   emgReceiver: {fileID: 0}
   leftBall: {fileID: 1297627963}
   rightBall: {fileID: 953440197}
-  updateInterval: 0.01666667
-  adaptiveWindowSize: 900
-  baselinePercentile: 0.5
-  noisePercentile: 0.15
-  peakPercentile: 0.97
-  activationDeadZone: 0.04
-  activationGamma: 0.75
-  envelopeSmoothSpeed: 120
+  adcCenter: 32768
+  leftDenoiseThreshold: 3000
+  rightDenoiseThreshold: 3000
+  leftSignalRange: 25000
+  rightSignalRange: 25000
+  visualGain: 5
+  smoothingSpeed: 50
   normalSize: 1
   maxSize: 1.8
-  sizeSmoothSpeed: 12
   ballColor: {r: 0.1, g: 0.85, b: 0.2, a: 1}
-  ballActivationThreshold: 0.02
   resetBallsWhenStopped: 1
   autoStart: 0
-  debugPrint: 1
-  printEveryNUpdates: 60
+  debugPrint: 0
+  printEveryNFrames: 60
 --- !u!114 &636433603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -593,14 +590,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7eb0d027dc04c2fab304b82ed8318f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serverUrl: ws://localhost:6790
+  websocketUrl: ws://localhost:6790
   leftEMG: 0
   rightEMG: 0
-  isReceiving: 0
   isConnected: 0
+  isReceiving: 0
   hasReceivedData: 0
-  status: Stopped
-  logConnectionEvents: 1
+  validateRawRange: 1
+  warnWrongColumnMapping: 1
+  clampTo16BitRange: 0
+  debugPrint: 1
+  printEveryNFrames: 60
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1014,7 +1014,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 2, y: 0}
+  m_AnchoredPosition: {x: 4, y: 0}
   m_SizeDelta: {x: 500, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &1297627963 stripped
